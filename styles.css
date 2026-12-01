@@ -1,0 +1,37 @@
+/* SkillBridge Academy styles */
+:root{--bg:#f6f7fb;--card:#fff;--text:#1b1f2a;--muted:#667085;--line:#e4e7ee;--accent:#4f46e5;--accent2:#eef2ff;--ok:#16a34a;--bad:#dc2626;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1117;--card:#181b25;--text:#e9ebf2;--muted:#9aa2b4;--line:#2a2f3e;--accent:#8b8cff;--accent2:#232650;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#0f1117;--card:#181b25;--text:#e9ebf2;--muted:#9aa2b4;--line:#2a2f3e;--accent:#8b8cff;--accent2:#232650;--ok:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{max-width:1000px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.logo{font-weight:800;font-size:1.1rem;cursor:pointer;flex:1}
+.wrap{max-width:1000px;margin:auto;padding:22px 18px 60px}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0}h2{margin:.2em 0 .5em}
+.muted{color:var(--muted)}
+.hero{padding:18px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.course .ic{font-size:2rem}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0 6px}
+.prog i{display:block;height:100%;background:var(--accent)}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 16px;border-radius:10px;cursor:pointer}
+button.p{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+.badge{display:inline-block;background:var(--accent2);color:var(--accent);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:18px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+.side button{display:block;width:100%;text-align:left;margin-bottom:8px}
+.side button.on{border-color:var(--accent);background:var(--accent2)}
+pre{background:#11151f;color:#e6e9f2;padding:14px;border-radius:10px;overflow-x:auto;font-size:.88rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.lesson li{margin:.3em 0}
+.q{margin:18px 0}.q label{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.q input{margin-right:8px}
+input[type=text]{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%;max-width:340px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+canvas{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.score{font-size:3rem;font-weight:800}
+@media print{body *{visibility:hidden}#cv,#cv *{visibility:visible}#cv{position:absolute;left:0;top:0;width:100%;border:0}}

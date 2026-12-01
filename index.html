@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkillBridge Academy</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="bar"><div class="logo" onclick="go({p:'home'})">🎓 SkillBridge Academy</div><span class="muted" id="who"></span></div></header>
+<div class="wrap" id="app"></div>
+
+<script>
+var COURSES=[
+{id:"web",icon:"🎨",title:"Web Design Basics",blurb:"Build and style real web pages with HTML and CSS.",
+lessons:[
+{t:"How a web page is built",h:`<p>Every website is made of <b>HTML</b>, which gives a page its structure. You write tags around your content:</p><pre><code>&lt;h1&gt;My Shop&lt;/h1&gt;
+&lt;p&gt;Fresh bread daily.&lt;/p&gt;
+&lt;a href="order.html"&gt;Order now&lt;/a&gt;</code></pre><ul><li><b>h1–h6</b>: headings, from largest to smallest</li><li><b>p</b>: a paragraph; <b>a</b>: a link; <b>img</b>: a picture; <b>ul/li</b>: lists</li><li>A page has a <b>head</b> (title and settings) and a <b>body</b> (what people see).</li></ul>`},
+{t:"Styling with CSS",h:`<p><b>CSS</b> controls how HTML looks: colours, fonts, spacing. A rule has a selector and properties:</p><pre><code>h1 { color: #4f46e5; font-size: 32px; }
+.button { padding: 12px 20px; border-radius: 8px; }</code></pre><p>The <b>box model</b> explains spacing: <b>content</b> is surrounded by <b>padding</b> (inside space), then a <b>border</b>, then <b>margin</b> (outside space). Use a <b>class</b> (like .button) to style many elements the same way.</p>`},
+{t:"Layout and responsive design",h:`<p>Most visitors use phones, so pages must adapt. Use <b>flexbox</b> to line things up and <b>media queries</b> to change the layout on small screens:</p><pre><code>.row { display: flex; gap: 16px; }
+@media (max-width: 600px) { .row { flex-direction: column; } }</code></pre><ul><li><b>Hierarchy</b>: make the most important thing the biggest.</li><li><b>Contrast</b>: text must be easy to read on its background.</li><li><b>Whitespace</b>: space makes a design feel clean.</li><li>Design for the phone first, then enlarge for laptops.</li></ul>`}],
+quiz:[
+{q:"Which language gives a web page its structure?",o:["CSS","HTML","Python","SQL"],a:1},
+{q:"Which CSS property changes text colour?",o:["font-colour","text-style","color","paint"],a:2},
+{q:"Which part of the box model is the space inside an element, between content and border?",o:["Margin","Gap","Outline","Padding"],a:3},
+{q:"What helps a layout adapt to phone screens?",o:["Media queries","Fixed pixel widths only","More &lt;br&gt; tags","Bigger images"],a:0},
+{q:"Which tag makes the largest heading?",o:["&lt;head&gt;","&lt;title&gt;","&lt;h6&gt;","&lt;h1&gt;"],a:3}]},
+
+{id:"data",icon:"📊",title:"Data Processing Basics",blurb:"Clean, summarise and present data like an analyst.",
+lessons:[
+{t:"Organising and cleaning data",h:`<p>Good analysis starts with a clean table. Follow these rules:</p><ul><li><b>One row = one record</b> (a sale, a student, a visit) and <b>one column = one field</b>.</li><li>Keep formats consistent: dates, currency, spelling.</li><li>Remove duplicates, fix blanks, trim extra spaces.</li><li><b>Always keep a copy of the raw data</b> before you change anything.</li></ul>`},
+{t:"Formulas and summaries",h:`<p>Spreadsheets (Excel, Google Sheets) calculate for you:</p><pre><code>=SUM(B2:B50)            total
+=AVERAGE(B2:B50)        mean
+=COUNTIF(C2:C50,"Paid") count matching rows
+=XLOOKUP(A2,F:F,G:G)    find a value in another table</code></pre><p>A <b>pivot table</b> summarises thousands of rows in seconds, for example total sales per month per product.</p>`},
+{t:"Charts and reporting",h:`<p>Pick the chart that fits the question:</p><ul><li><b>Line chart</b>: change over time</li><li><b>Bar chart</b>: compare categories</li><li><b>Pie chart</b>: parts of a whole (only a few slices)</li><li><b>Scatter plot</b>: relationship between two numbers</li></ul><p>Label your axes, use a clear title, and finish with one sentence that states the main insight. Python with pandas does the same jobs on much larger files.</p>`}],
+quiz:[
+{q:"What should you do before changing messy data?",o:["Delete blank rows","Sort it","Keep a copy of the raw data","Make a chart"],a:2},
+{q:"Which formula counts cells that meet a condition?",o:["SUM","COUNTIF","ROUND","LEFT"],a:1},
+{q:"Which chart best shows monthly sales over a year?",o:["Line chart","Pie chart","Word cloud","Table border"],a:0},
+{q:"What is a pivot table used for?",o:["Changing fonts","Sending email","Hiding rows","Summarising large data quickly"],a:3},
+{q:"In a clean data table, each row represents:",o:["One chart","One formula","One record","One column"],a:2}]},
+
+{id:"py",icon:"🐍",title:"Python Programming Basics",blurb:"Write your first programs: variables, loops and functions.",
+lessons:[
+{t:"Variables and data types",h:`<p>Python stores information in <b>variables</b>:</p><pre><code>name = "Ada"
+age = 25
+price = 3.14
+print("Hello", name)</code></pre><p>Common types: <b>str</b> (text), <b>int</b> (whole number), <b>float</b> (decimal), <b>bool</b> (True/False). Use <code>print()</code> to show results.</p>`},
+{t:"Decisions and loops",h:`<p>Use <b>if</b> to make decisions and <b>for</b> to repeat. Python uses indentation to group code:</p><pre><code>score = 72
+if score &gt;= 50:
+    print("Pass")
+else:
+    print("Try again")
+
+for i in range(3):
+    print("Round", i)</code></pre>`},
+{t:"Lists and functions",h:`<p>A <b>list</b> holds many values. A <b>function</b> packages code you can reuse:</p><pre><code>fruits = ["mango", "apple", "banana"]
+fruits.append("orange")
+
+def add(a, b):
+    return a + b
+
+print(add(2, 3))   # 5</code></pre>`}],
+quiz:[
+{q:"Which function shows text on the screen?",o:["show()","print()","echo()","write()"],a:1},
+{q:"What type is the value 3.14?",o:["int","str","bool","float"],a:3},
+{q:"Which keyword starts a loop over a range of numbers?",o:["repeat","each","for","loop"],a:2},
+{q:"Which keyword defines a function?",o:["def","func","function","fn"],a:0},
+{q:"Which of these is a list?",o:["(1;2;3)","&lt;1,2,3&gt;","{1:2}","[1, 2, 3]"],a:3}]}
+];
+
+var PASS=4, S={name:"",done:{},passed:{}}, view={p:"home"};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("sba")||"{}"))}catch(e){}
+function save(){try{localStorage.setItem("sba",JSON.stringify(S))}catch(e){}}
+function C(id){return COURSES.find(function(c){return c.id===id})}
+function done(c){return (S.done[c.id]||[]).length}
+function fmt(iso){return new Date(iso).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}
+function go(v){view=v;render();window.scrollTo(0,0)}
+function hash(s){var a=5381;for(var i=0;i<s.length;i++)a=((a*33)^s.charCodeAt(i))>>>0;return a.toString(16).toUpperCase().padStart(8,"0")}
+
+function render(){
+  document.getElementById("who").textContent=S.name?"Hi, "+S.name:"";
+  var el=document.getElementById("app"),v=view,c=v.c&&C(v.c),h="";
+  if(v.p==="home"){
+    h='<div class="hero"><h1>Learn a skill. Earn a certificate.</h1><p class="muted">Short, practical courses. Finish every lesson, pass the final quiz (4 out of 5), and download your certificate.</p></div><div class="grid">';
+    COURSES.forEach(function(k){
+      var d=done(k),p=S.passed[k.id];
+      h+='<div class="card course"><div class="ic">'+k.icon+'</div><h2>'+k.title+'</h2><p class="muted">'+k.blurb+'</p><div class="prog"><i style="width:'+Math.round(d/k.lessons.length*100)+'%"></i></div><div class="muted" style="font-size:.85rem">'+d+' of '+k.lessons.length+' lessons'+(p?' · <span class="badge">Certified</span>':'')+'</div><div class="row"><button class="p" onclick="go({p:\'course\',c:\''+k.id+'\',l:'+Math.min(d,k.lessons.length-1)+'})">'+(d?'Continue':'Start course')+'</button>'+(p?'<button onclick="go({p:\'cert\',c:\''+k.id+'\'})">Certificate</button>':'')+'</div></div>';
+    });
+    h+='</div>';
+  }
+  if(v.p==="course"){
+    var L=c.lessons[v.l],dn=S.done[c.id]||[],all=dn.length===c.lessons.length;
+    h='<button onclick="go({p:\'home\'})">← All courses</button><h1>'+c.icon+' '+c.title+'</h1><div class="layout"><div class="side">';
+    c.lessons.forEach(function(x,i){h+='<button class="'+(i===v.l?'on':'')+'" onclick="go({p:\'course\',c:\''+c.id+'\',l:'+i+'})">'+(dn.indexOf(i)>-1?'✅ ':(i+1)+'. ')+x.t+'</button>'});
+    h+='<button class="p" '+(all?'':'disabled')+' onclick="go({p:\'quiz\',c:\''+c.id+'\'})">📝 Final quiz'+(all?'':' (finish lessons first)')+'</button></div><div class="card lesson"><h2>'+L.t+'</h2>'+L.h+'<div class="row"><button class="p" onclick="finish(\''+c.id+'\','+v.l+')">'+(v.l<c.lessons.length-1?'Mark complete &amp; next →':'Mark complete')+'</button></div></div></div>';
+  }
+  if(v.p==="quiz"){
+    h='<button onclick="go({p:\'course\',c:\''+c.id+'\',l:0})">← Back to lessons</button><h1>'+c.title+': Final quiz</h1><p class="muted">Answer all 5 questions. You need '+PASS+' correct to pass.</p>';
+    c.quiz.forEach(function(q,i){
+      h+='<div class="card q"><b>'+(i+1)+'. '+q.q+'</b>';
+      q.o.forEach(function(o,j){h+='<label><input type="radio" name="q'+i+'" value="'+j+'">'+o+'</label>'});
+      h+='</div>';
+    });
+    h+='<div class="row"><button class="p" onclick="grade(\''+c.id+'\')">Submit answers</button><span id="err" style="color:var(--bad)"></span></div>';
+  }
+  if(v.p==="result"){
+    var ok=v.s>=PASS;
+    h='<div class="card" style="text-align:center"><div class="score">'+v.s+' / '+c.quiz.length+'</div><h2>'+(ok?'🎉 You passed!':'Not quite yet')+'</h2><p class="muted">'+(ok?'Well done. Your certificate is ready.':'You need '+PASS+' correct. Review the lessons and try again.')+'</p><div class="row" style="justify-content:center">'+(ok?'<button class="p" onclick="go({p:\'cert\',c:\''+c.id+'\'})">Get my certificate</button>':'<button class="p" onclick="go({p:\'quiz\',c:\''+c.id+'\'})">Try again</button><button onclick="go({p:\'course\',c:\''+c.id+'\',l:0})">Review lessons</button>')+'</div></div>';
+  }
+  if(v.p==="cert"){
+    h='<button onclick="go({p:\'home\'})">← All courses</button><h1>Your certificate</h1><div class="row"><label>Name on certificate:&nbsp;</label><input type="text" id="nm" value="'+(S.name||"").replace(/"/g,"&quot;")+'" placeholder="Type your full name" oninput="S.name=this.value;save();draw();document.getElementById(\'who\').textContent=S.name?\'Hi, \'+S.name:\'\'"></div><div class="row"><button class="p" onclick="dl()">⬇ Download PNG</button><button onclick="window.print()">🖨 Print</button></div><p></p><canvas id="cv"></canvas>';
+  }
+  el.innerHTML=h;
+  if(v.p==="cert")draw();
+}
+
+function finish(id,i){
+  var k=C(id),d=S.done[id]=S.done[id]||[];
+  if(d.indexOf(i)<0)d.push(i);save();
+  go(i<k.lessons.length-1?{p:"course",c:id,l:i+1}:{p:"course",c:id,l:i});
+}
+function grade(id){
+  var k=C(id),s=0;
+  for(var i=0;i<k.quiz.length;i++){
+    var r=document.querySelector('input[name="q'+i+'"]:checked');
+    if(!r){document.getElementById("err").textContent="Please answer question "+(i+1)+".";return}
+    if(+r.value===k.quiz[i].a)s++;
+  }
+  if(s>=PASS&&!S.passed[id]){var d=new Date().toISOString();S.passed[id]={score:s,date:d,id:"SBA-"+hash(id+d+Math.random())};save()}
+  go({p:"result",c:id,s:s});
+}
+function draw(){
+  var k=C(view.c),p=S.passed[view.c],cv=document.getElementById("cv");if(!cv||!p)return;
+  var x=cv.getContext("2d"),W=1200,H=850;cv.width=W;cv.height=H;
+  x.fillStyle="#fffdf6";x.fillRect(0,0,W,H);
+  x.strokeStyle="#b8892b";x.lineWidth=14;x.strokeRect(30,30,W-60,H-60);x.lineWidth=3;x.strokeRect(58,58,W-116,H-116);
+  x.textAlign="center";x.fillStyle="#1f2937";
+  x.font="600 26px Georgia,serif";x.fillText("SKILLBRIDGE ACADEMY",W/2,150);
+  x.font="bold 70px Georgia,serif";x.fillStyle="#8a6414";x.fillText("Certificate of Completion",W/2,245);
+  x.fillStyle="#374151";x.font="26px Georgia,serif";x.fillText("This certificate is proudly presented to",W/2,330);
+  var n=S.name||"Your Name",fs=76;x.font="italic "+fs+"px Georgia,serif";
+  while(x.measureText(n).width>W-260&&fs>30){fs-=4;x.font="italic "+fs+"px Georgia,serif"}
+  x.fillStyle="#111827";x.fillText(n,W/2,440);
+  x.strokeStyle="#b8892b";x.lineWidth=2;x.beginPath();x.moveTo(250,470);x.lineTo(W-250,470);x.stroke();
+  x.fillStyle="#374151";x.font="26px Georgia,serif";x.fillText("for successfully completing the course",W/2,535);
+  x.fillStyle="#4f46e5";x.font="bold 48px Georgia,serif";x.fillText(k.title,W/2,610);
+  x.fillStyle="#374151";x.font="24px Georgia,serif";x.fillText("Final assessment score: "+p.score+" / "+k.quiz.length,W/2,665);
+  x.font="22px Georgia,serif";x.textAlign="left";x.fillText("Date: "+fmt(p.date),110,760);
+  x.textAlign="right";x.fillText("Certificate ID: "+p.id,W-110,760);
+  x.textAlign="center";x.font="60px serif";x.fillText("🎓",W/2,775);
+}
+function dl(){
+  var cv=document.getElementById("cv"),a=document.createElement("a");
+  a.href=cv.toDataURL("image/png");a.download="certificate-"+view.c+".png";a.click();
+}
+render();
+</script>
+</body>
+</html>
